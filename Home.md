@@ -9,3 +9,7 @@ QuarterBukkit features:
 * Many helping classes for scheduling, config, permissions, commands & more.
 * Easy integration for developers.
 * OpenSource: Repository on GitHub.
+
+# Getting started
+* [Installation](Installation)
+* [API Overview](API Overview)
