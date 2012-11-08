@@ -1,3 +1,5 @@
+This page will show you how to download and install QuarterBukkit for your plugin.
+
 # The Download Package
 
 Download the package from [BukkitDev](http://dev.bukkit.org/server-mods/quarterbukkit/files) and extract it.
