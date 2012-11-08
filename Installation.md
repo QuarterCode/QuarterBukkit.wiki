@@ -30,4 +30,4 @@ Then add QuarterBukkit to your loadbefore-list in the plugin.yml. If you don't h
 
     loadbefore: [QuarterBukkit]
 
-And you're done! Now you can use all amazing QuarterBukkit-functions! See JavaDoc (Download Package) and [API Overview](wiki/API Overview) for more information.
+And you're done! Now you can use all amazing QuarterBukkit-functions! See JavaDoc (Download Package) and [API-Page](API Overview) for more information.
