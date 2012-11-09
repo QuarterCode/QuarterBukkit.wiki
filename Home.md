@@ -11,5 +11,6 @@ QuarterBukkit features:
 * OpenSource: Repository on GitHub.
 
 # Getting started
+
 * [Installation](wiki/Installation)
 * [API Overview](wiki/API Overview)
