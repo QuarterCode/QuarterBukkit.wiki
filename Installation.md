@@ -1,6 +1,7 @@
 This page will show you how to download and install QuarterBukkit for your plugin.
 
-# The Download Package
+The Download Package
+====================
 
 Download the package from [BukkitDev](http://dev.bukkit.org/server-mods/quarterbukkit/files) and extract it.
 
@@ -14,7 +15,8 @@ You should get the following files:
 | /JavaDoc          | The API Documentation with JavaDoc (you'll need this!)      |
 | /Build            | All compiled classes                                        |
 
-# Integrate QuarterBukkit into your plugin
+Integrate QuarterBukkit into your plugin
+========================================
 
 Simply put all classes from /Integration into a package of your plugin (I would use a util-package) and call QuarterBukkitIntegration.integrate() in your onLoad()-method This should look like this:
 
