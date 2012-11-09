@@ -18,17 +18,21 @@ HCL ist structured like YAML, but simpler. First, I want to give an example:
             Timeout: 10 * 1000
             # What is the maximal value XYZ?
             Maximal Value: 10 000.5
-            # What are the possible values for ZYX?
-            Possible Values:
-            - 342
-            - 235.3
-            - Hi, I'm a text
+            # Custom Kits
+            Kits:
+                - Basic:
+                    - 1
+                    - 3
+                    - 5
+                - Advanced:
+                    - 2
+                    - 4
 
 The basic things:
 * Comments starts with a hash: `# What is the maximal value XYZ`.
 * Segments starts with a key and a colon: `Config:`.
-* Key-Value-Pairs starts with a segment marker and the value behind: `Threads: 10`.
-* Lists starts with a segment marker and a list of entries in new lines.
+* Key-Value-Pairs starts with a segment marker and the datatype value behind: `Threads: 10`.
+* Data structures (like a list) starts with a segment marker and contains some datatypes, other datastructures or segments in new lines which starts with `-`.
 
 There are also different amazing improvements for humans:
 * You can set comments while generating a configuration.
@@ -37,7 +41,7 @@ There are also different amazing improvements for humans:
 * You can use mathematical expressions in values: `Timeout: 10 * 1000`.
 * You can use human-readable formatted numbers: `Maximal Value: 10 000.5`.
 * You can use variables in values (they are global, for sections or for values): `Start-Message: Starting $plugin$`.
-* You can use every datatype in a list (if configured).
+* You can use different datatype in a datastructures.
 
 HCL Description Language (HDL)
 ==============================
@@ -60,12 +64,16 @@ Here I will start with an example for the configuration above:
             # What is the maximal value XYZ?
             Maximal Value: 20 000.3
             Maximal Value.type: Number
-            # What are the possible values for ZYX?
-            Possible Values:
-            - 342
-            - 235.3
-            - Hi, I'm a text
-            Possible Values.type: List > Number, String
+            # Custom Kits
+            Kits:
+                - Basic:
+                    - 1
+                    - 3
+                    - 5
+                - Advanced:
+                    - 2
+                    - 4
+            Kits.type: List > List > Integer
 
 The basic things:
 * The same structure as HCL.
@@ -75,21 +83,34 @@ The basic things:
 HDL Types
 ---------
 
-You can use this primitive datatypes for describing a value:
+You can use this datatypes for describing a value:
 
-| Primitve Datatype | Description                                                                          |
-|-------------------|--------------------------------------------------------------------------------------|
-| Integer           | A normal integer without point (will be the optimal datatype in Java, not only int). |
-| Number            | A number with or without point (will be the optimal datatype in Java).               |
-| String            | A string (character array) without "".                                               |
+| Datatype | Description                            | Example Definition    | Example        |
+|----------|----------------------------------------|-----------------------|----------------|
+| Integer  | A normal integer without point.        | type: Integer         | 10 * 1000      |
+| Number   | A number with or without point.        | type: Number          | 2432.45        |
+| String   | A string (character array) without "". | type: String          | This is a text |
 
-Example: `Threads.type: Integer`.
+You can use mathematical expressions for the numeric datatypes.
 Of course, you can define more than one datatype for a value type. Then you have to write all datatypes splitted with commas: `Number, String`.
 
-There are also some complex datatypes which contains primitive datatypes:
+There are also some data structures which contains primitive datatypes:
 
-| Complex Datatype | Description                                                                          |
-|------------------|--------------------------------------------------------------------------------------|
-| List             | A list which lists some primitive datatypes                                          |
+| Data Structure | Description                                   | Example Definition                       |
+|----------------|-----------------------------------------------|------------------------------------------|
+| List           | A list which lists some datatypes or segments | List > List > Number, String < , Integer |
 
-You can set complex datatypes with: `COMPLEX > PRIMITIVE`. Example: `Possible Value.type: List > Number, String`.
+If you set the type of a datastructure, you always add the .type on the outer datastructure if you have nested lists (used in the example above).
+Maybe you're a bit disappointed of the Example Definition. Here how you would read the types of the List-Example:
+
+    List
+    >
+        List
+        >
+            Number
+            String
+        <
+        Integer
+
+The `>` means: Got into the datastructure and set the types. The `<` means: Go back to the datastructure before.
+I hope, you understand that: It's important!
