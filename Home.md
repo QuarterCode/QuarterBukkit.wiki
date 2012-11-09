@@ -10,7 +10,8 @@ QuarterBukkit features:
 * Easy integration for developers.
 * OpenSource: Repository on GitHub.
 
-# Getting started
+Getting started
+===============
 
 * [Installation](wiki/Installation)
 * [API Overview](wiki/API Overview)
