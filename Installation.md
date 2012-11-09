@@ -28,8 +28,8 @@ Simply put all classes from /Integration into a package of your plugin (I would 
         // Your code here
     }
 
-Then add QuarterBukkit to your loadbefore-list in the plugin.yml. If you don't have this entry, simply add this line:
+Then add QuarterBukkit to your softdepend-list in the plugin.yml. If you don't have this entry, simply add this line:
 
-    loadbefore: [QuarterBukkit]
+    softdepend: [QuarterBukkit]
 
 And you're done! Now you can use all amazing QuarterBukkit-functions! See JavaDoc (Download Package) and [API-Page](API Overview) for more information.
