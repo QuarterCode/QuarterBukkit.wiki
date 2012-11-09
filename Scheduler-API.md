@@ -30,7 +30,7 @@ Furthemore, you can add a task to a ScheduleTask-Collection (maybe to a Schedule
     public static ScheduleTask add(Collection<ScheduleTask> collection)
 
 ScheduleGroup
-==============
+=============
 
 The ScheduleGroup extends from ArrayList<ScheduleTask> and adds the new method `cancel()` to cancel all ScheduleTasks.
 
