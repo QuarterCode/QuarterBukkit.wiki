@@ -14,7 +14,7 @@ The ScheduleTask is a simple abstract class implements Runnable. It's for runnin
         }
     }.run(true, 0, 100);
 
-What this does is simple: You define a new ScheduleTask for the plugin `plugin` (there's also an empty constructor if you want to create a ScheduleTask binded to the QuarterCode-plugin, but that's not recommended).
+What this does is simple: You define a new ScheduleTask for the plugin `plugin`.
 
 Then you can run your ScheduleTask. There are two methods:
 
