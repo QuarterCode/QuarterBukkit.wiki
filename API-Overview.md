@@ -9,10 +9,12 @@ Only use classes which are in the package or a subpackage of:
 
 Otherwise you will produce errors.
 
-Modules
-=======
+Components
+==========
 
+* [Exception System](Exception System)
 * [Math Utilities](Math Utilities)
 * [Thread Fixes](Thread Fixes)
-* [Scheduler API](Scheduler API)
 * [Configuration API](Configuration API)
+* [Command System](Command System)
+* [Scheduler API](Scheduler API)
