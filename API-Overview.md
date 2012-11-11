@@ -13,8 +13,14 @@ Components
 ==========
 
 * [Exception System](Exception System)
-* [Math Utilities](Math Utilities)
 * [Thread Fixes](Thread Fixes)
 * [Configuration API](Configuration API)
 * [Command System](Command System)
 * [Scheduler API](Scheduler API)
+
+Utilities
+=========
+
+* [Math Utilities](Math Utilities)
+* [Tag Utilities](Tag Utilities)
+* [Equipment Utilities](Equipment Utilities)
