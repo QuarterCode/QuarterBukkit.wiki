@@ -36,6 +36,7 @@ There are all game exeptions (the `---` means it extends from the class above it
 | --- NoCommandPermissionException   | A CommandSender hasn't enough permissions to execute a command.         |
 | NoCommandFoundException            | A command wasn't found after a CommandSender typed it in.               |
 | --- NoDefaultCommandFoundException | The default command wasn't found after a CommandSender tried to use it. |
+| InstallException                   | Something goes wrong while using the Updater (contains getCause()).     |
 
 How to register it
 ==================
