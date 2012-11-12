@@ -17,8 +17,8 @@ The exceptions are handled by an ExceptionHandler. It's recommended to create a 
         public void handle(GameException exception) {
         
             if (exception instanceof NoCommandPermissionException) {
-                NoCommandPermissionException exception2 = (NoCommandPermissionException) exception;
-                exception2.getCauser().sendMessage("You need the permission " + exception2.getPermission() + "!");
+                NoCommandPermissionException npException = (NoCommandPermissionException) exception;
+                npException.getCauser().sendMessage("You need the permission " + npException.getPermission() + "!");
             }
         }
 
@@ -37,6 +37,7 @@ There are all game exeptions (the `---` means it extends from the class above it
 | NoCommandFoundException            | A command wasn't found after a CommandSender typed it in.               |
 | --- NoDefaultCommandFoundException | The default command wasn't found after a CommandSender tried to use it. |
 | InstallException                   | Something goes wrong while using the Updater (contains getCause()).     |
+| ConfigParseException               | A value from the config which should be parsed isn't valid.             |
 
 How to register it
 ==================
