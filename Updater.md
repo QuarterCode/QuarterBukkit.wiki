@@ -1,0 +1,37 @@
+The updater is a simple class for creating updaters which keep your plugins up to date.
+You have to create a class which extends Updater.
+
+The Updater
+===========
+
+You simply can create a class whioch extends Updater. Here's an example for QuarterBukkit:
+
+    public class QuarterBukkitUpdater extends Updater {
+    
+        public QuarterBukkitUpdater(Plugin plugin) {
+        
+            super(plugin, "quarterbukkit");
+        }
+    
+        @Override
+        protected String parseVersion(String title) {
+        
+            return title.replaceAll("QuarterBukkit ", "");
+        }
+    
+        @Override
+        protected void doInstall(File downloadedFile) throws IOException {
+        
+            extract(downloadedFile, "QuarterBukkit.jar", new File("plugins", "QuarterBukkit.jar"));
+            downloadedFile.delete();
+        }
+    
+    }
+
+You can see three componets:
+* In the super constructor, you define the plugin for updating and the slug (say we have the url http://dev.bukkit.org/server-mods/quarterbukkit, "quarterbukkit" will be the slug.)
+* You implement a parseVersion()-method where your parse your plugin-title (the one you input as name when you upload a file to BukkitDev) to a version number which format equals the one of the `version:` in your plugin.yml. In this case, we only have to remove "QuarterBukkit " from the title. You should keep your versions simple!
+* You implement a doInstall()-method where you have to do some after-download work. You may can extract files from a zip or rename them. In this case, we will extract a file in the downloaded zip (extract(), a useful method) and delete the zip after that. If you upload only JARs on BukkitDev, you maybe don't have to extract something and can use an empty doInstall(), but you can do everything in this method.
+
+Then you can create a new object of your class and call tryUpdate (e.g. in onEnable()) to try an update. An InstallException is thrown to the ExceptionHandler on fail.
+There are many other useful methods, but this is the most important.
