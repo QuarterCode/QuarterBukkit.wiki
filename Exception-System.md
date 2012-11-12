@@ -51,6 +51,6 @@ Keep in mindn that you can only have one ExceptionHandler for every plugin. If y
 
 Of course you can create your own GameExceptions and call them with the follwing method:
 
-    QuarterBukkit.exception(Plugin plugin, GameException exception)
+    QuarterBukkit.exception(GameException exception)
 
 You should use it to make your plugin source more readable.
