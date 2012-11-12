@@ -24,3 +24,4 @@ Utilities
 * [Math Utilities](Math Utilities)
 * [Tag Utilities](Tag Utilities)
 * [Equipment Utilities](Equipment Utilities)
+* [Updater](Updater)
