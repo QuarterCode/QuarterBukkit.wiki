@@ -89,9 +89,10 @@ You can use this datatypes for describing a value:
 |----------|----------------------------------------|-----------------------|----------------|
 | Integer  | A normal integer without point.        | type: Integer         | 10 * 1000      |
 | Number   | A number with or without point.        | type: Number          | 2432.45        |
+| Boolean  | A boolean value (True or False)        | type: Boolean         | True           |
 | String   | A string (character array) without "". | type: String          | This is a text |
 
-You can use mathematical expressions for the numeric datatypes.
+You can use mathematical expressions for the numeric datatypes (Integer & Double).
 Of course, you can define more than one datatype for a value type. Then you have to write all datatypes splitted with commas: `Number, String`.
 
 There are also some data structures which contains primitive datatypes:
