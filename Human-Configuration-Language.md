@@ -97,11 +97,11 @@ Of course, you can define more than one datatype for a value type. Then you have
 
 There are also some data structures which contains primitive datatypes:
 
-| Data Structure | Description                                   | Example Definition                       |
-|----------------|-----------------------------------------------|------------------------------------------|
-| List           | A list which lists some datatypes or segments | List > List > Number, String < , Integer |
+| Data Structure | Description                                   | Example Definition   |
+|----------------|-----------------------------------------------|----------------------|
+| List           | A list which lists some datatypes or segments | List > List > Number |
 
-If you set the type of a datastructure, you always add the .type on the outer datastructure if you have nested lists (used in the example above).
+If you set the type of a data structure, you always add the .type on the outer datastructure if you have nested lists (used in the example above).
 Maybe you're a bit disappointed of the Example Definition. Here how you would read the types of the List-Example:
 
     List
@@ -109,9 +109,9 @@ Maybe you're a bit disappointed of the Example Definition. Here how you would re
         List
         >
             Number
-            String
-        <
-        Integer
 
-The `>` means: Got into the datastructure and set the types. The `<` means: Go back to the datastructure before.
+The `>` means: Got into the datastructure and set the types. In Java-Generics, you would define it like this:
+
+    List<List<Number>>
+
 I hope, you understand that: It's important!
