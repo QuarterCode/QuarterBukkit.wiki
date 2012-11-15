@@ -93,15 +93,20 @@ You can use this datatypes for describing a value:
 | String   | A string (character array) without "". | type: String          | This is a text |
 
 You can use mathematical expressions for the numeric datatypes (Integer & Double).
-Of course, you can define more than one datatype for a value type. Then you have to write all datatypes splitted with commas: `Number, String`.
 
-There are also some data structures which contains primitive datatypes:
+You can also use lists which can contains the following types:
 
-| Data Structure | Description                                   | Example Definition   |
-|----------------|-----------------------------------------------|----------------------|
-| List           | A list which lists some datatypes or segments | List > List > Number |
+| Description | Example |
+|-------------|---------|
+| Datatypes   | Integer |
+| Other Lists | List    |
+| Segments    | Segment |
 
-If you set the type of a data structure, you always add the .type on the outer datastructure if you have nested lists (used in the example above).
+Example definition:
+
+    List > List > Number
+
+If you set the type of a list, you always add the .type on the outer list if you have nested lists (used in the example above).
 Maybe you're a bit disappointed of the Example Definition. Here how you would read the types of the List-Example:
 
     List
