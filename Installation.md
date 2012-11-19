@@ -23,12 +23,16 @@ First, you have to add the QuarterBukkit.jar to the Build-Path as you did it wit
 In Eclipse, you right-click on your project > Build Path > Add External Archives... and choose the QuarterBukkit.jar.
 If you want to view the source and JavaDoc in your IDE, you have to add this to your Build-Path, too. In Eclipse, you right-click on your project > Build Path > Configure Build Path..., switch to the Tab "Libraries" and pull down the menu for QuarterBukkit.jar. There you double-click on "Source attachement" where you can choose the Sources-Folder ("Sources" in the Download-Package) and double-click on "Javadoc location" where you can choose the JavaDoc-Folder ("JavaDoc" in the Download-Package).
 
-Simply put all classes from /Integration into a package of your plugin (I would use a util-package) and call QuarterBukkitIntegration.integrate() in your onLoad()-method This should look like this:
+Simply put all classes from /Integration into a package of your plugin (I would use a util-package) and call QuarterBukkitIntegration.integrate() in your onLoad()-method. The method returns if the integration was sucessfully, so if your plugin doesn't work with QuarterBukkit, you can disable it and exit the method. Example:
 
     @Override
     public void onLoad() {
     
-        QuarterBukkitIntegration.integrate();
+        if (!QuarterBukkitIntegration.integrate(this)) {
+            Bukkit.getLogger().severe("Can't enable plugin " + getName() + "! For more information, see above.");
+            Bukkit.getPluginManager().disablePlugin(this);
+            return;
+        }
     
         // Your code here
     }
