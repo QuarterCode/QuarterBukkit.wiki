@@ -30,7 +30,7 @@ Simply put all classes from /Integration into a package of your plugin (I would 
     @Override
     public void onEnable() {
     
-        if (!QuarterBukkitIntegration.integrate(this)) {
+        if (!QuarterBukkitIntegration.integrate()) {
             Bukkit.getLogger().severe("Can't enable plugin " + getName() + "! For more information, see above.");
             Bukkit.getPluginManager().disablePlugin(this);
             return;
