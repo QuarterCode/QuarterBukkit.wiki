@@ -9,7 +9,9 @@ You should get the following files:
 
 | File              | Description                                                 |
 |-------------------|-------------------------------------------------------------|
-| QuarterBukkit.jar | The main jar (put this in your classpath)                   |
+| Read Me.txr       | A ReadMe info file                                          |
+| QuarterBukkit.jar | The main jar (put this into your classpath)                 |
+| /Changelog        | The complere QuarterBukkit changelog, seperated in files    |
 | /Integration      | You have to use this classes for the integration, see below |
 | /Source           | The Source-Code                                             |
 | /JavaDoc          | The API Documentation with JavaDoc (you'll need this!)      |
