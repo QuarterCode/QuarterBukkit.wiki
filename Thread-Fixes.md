@@ -1,3 +1,7 @@
+============================================================
+This Feature is currently PAUSED (Broken), you can't use it!
+============================================================
+
 QuarterBukkit contains a lot of stuff to fix the problem that you only use the Bukkit-API from the Bukkit-Main-Thread. If you want to execute API methods that uses that stuff in external threads, this page will help you!
 
 WrongThreadAction
