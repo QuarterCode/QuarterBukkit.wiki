@@ -1,3 +1,7 @@
+============================================================
+This Feature is currently PAUSED (Broken), you can't use it!
+============================================================
+
 This page should describe how to use the new Configuration API.
 
 Human Configuration Language (HCL)
