@@ -29,14 +29,17 @@ Let's start with two examples how to register the CommandExecutor from your onEn
 
 You can create a normal Bukkit-Command, so you can use aliases etc.
 
-After that you have to insert some code into your onEnable()-method. There are two ways to do it:
-
-    CommandExecutor commandExecutor = new CommandExecutor(this);
-    Bukkit.getPluginCommand("testcommand").setExecutor(commandExecutor);
+After that you have to insert some code into your onEnable()-method. There is this way to do it:
     
     CommandExecutor commandExecutor = new CommandExecutor(this, "testcommand");
 
-The second method is simpler and has no limitations. See JavaDoc for more information about it.
+The second argument is a vararg. You can define unlimited commands. If you want to use setCommandExecutor in PluginCommand, you have to use it like this:
+
+    CommandExecutor commandExecutor = new CommandExecutor(this);
+    Bukkit.getPluginCommand("testcommand").setExecutor(commandExecutor);
+    Bukkit.getPluginCommand("testcommand").setTabCompleter(commandExecutor);
+
+See JavaDoc for more information about it.
 
 The CommandHandler
 ==================
