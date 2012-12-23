@@ -17,6 +17,8 @@ If you don't want to have the italic (name) and italic-purple (description) font
 Names above Players' heads
 ==========================
 
+This feature is temporarily disabled! View [this commit](https://github.com/QuarterCode/QuarterBukkit/commit/0ed36373e5c4ada3af65b06bba408332e5a1c957) for more detailed information.
+
 You can change the name shown above the player's head with this method:
 
     public static void setShowName(Player player, String name)
