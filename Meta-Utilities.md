@@ -1,4 +1,4 @@
-The TagUtil-class is for setting more internal stuff in minecraft. For example, you can edit the name or the description of items.
+The MetaUtil-class is for setting more internal stuff in minecraft. For example, you can edit the name or the description (lore) of items.
 
 ItemStacks
 ==========
