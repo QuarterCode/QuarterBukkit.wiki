@@ -18,11 +18,11 @@ What this does is simple: You define a new ScheduleTask for the plugin `plugin`.
 
 Then you can run your ScheduleTask. There are two methods:
 
-    public ScheduleTask run(boolean sync, long delay)
+    public ScheduleTask run(long delay)
     
-    public ScheduleTask run(boolean sync, long delay, long period)
+    public ScheduleTask run(long delay, long period)
 
-The sync parameter means: Should the task being scheduled in the Bukkit-Main-Thread (true, recommended) or in another thread (false). The delay and the period must milliseconds.
+The delay and the period must be milliseconds.
 
 You can also cancel a task with `cancel()` and check if a task is running with `boolean isRunning()`.
 Furthemore, you can add a task to a ScheduleTask-Collection (maybe to a ScheduleGroup) by using:
