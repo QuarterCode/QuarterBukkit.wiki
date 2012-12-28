@@ -22,6 +22,6 @@ Utilities
 =========
 
 * [Math Utilities](Math Utilities)
-* [Tag Utilities](Tag Utilities)
+* [Meta Utilities](Meta Utilities)
 * [Equipment Utilities](Equipment Utilities)
 * [Updater](Updater)
