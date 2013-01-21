@@ -12,7 +12,7 @@ The ScheduleTask is a simple abstract class implements Runnable. It's for runnin
         
             // Your code here
         }
-    }.run(true, 0, 100);
+    }.run(0, 100);
 
 What this does is simple: You define a new ScheduleTask for the plugin `plugin`.
 
