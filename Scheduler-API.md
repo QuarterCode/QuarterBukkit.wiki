@@ -25,7 +25,7 @@ Then you can run your ScheduleTask. There are two methods:
 The delay and the period must be milliseconds.
 
 You can also cancel a task with `cancel()` and check if a task is running with `boolean isRunning()`.
-Furthemore, you can add a task to a ScheduleTask-Collection (maybe to a ScheduleGroup) by using:
+Furthermore, you can add a task to a ScheduleTask-Collection (maybe to a ScheduleGroup) by using:
 
     public ScheduleTask add(Collection<ScheduleTask> collection)
 
