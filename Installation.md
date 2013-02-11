@@ -30,7 +30,7 @@ Simply put all classes from /Integration into a package of your plugin (I would 
     @Override
     public void onEnable() {
     
-        if (!QuarterBukkitIntegration.integrate()) {
+        if (!QuarterBukkitIntegration.integrate(this)) {
             return;
         }
     
