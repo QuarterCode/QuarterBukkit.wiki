@@ -9,7 +9,7 @@ You should get the following files:
 
 | File              | Description                                                 |
 |-------------------|-------------------------------------------------------------|
-| Read Me.txr       | A ReadMe info file                                          |
+| Read Me.txt       | A ReadMe info file                                          |
 | QuarterBukkit.jar | The main jar (put this into your classpath)                 |
 | /Changelog        | The complere QuarterBukkit changelog, seperated in files    |
 | /Integration      | You have to use this classes for the integration, see below |
@@ -31,8 +31,6 @@ Simply put all classes from /Integration into a package of your plugin (I would 
     public void onEnable() {
     
         if (!QuarterBukkitIntegration.integrate()) {
-            Bukkit.getLogger().severe("Can't enable plugin " + getName() + "! For more information, see above.");
-            Bukkit.getPluginManager().disablePlugin(this);
             return;
         }
     
@@ -48,8 +46,8 @@ And you're done! Now you can use all amazing QuarterBukkit-functions! See JavaDo
 Use QuarterBukkit in your main class
 ====================================
 
-If you want to use QuarterBukkit in your main class, remember one thing: Don't import/use any QuarterBukkit class or method anywhere in your main class. You cannot import something from QuarterCode before using QuarterBukkitIntegration! That will cause NoClassDefFoundErrors because QuarterBukkit isn't installed yet!
+If you want to use QuarterBukkit in your main class, remember one thing: Don't import/use any QuarterBukkit class or method anywhere in your main class. You cannot import something from QuarterBukkit before using QuarterBukkitIntegration! That will cause NoClassDefFoundErrors because QuarterBukkit isn't installed yet!
 
-We recommend to use a class like Enabler and put the enabling code there. Then you can call the extern enabling method from your main class.
+We recommend to use a class like Enabler and put the enabling code there. Then you can call the external enabling method from your main class.
 
 Keep in mind: Always check your plugins for this issue!
