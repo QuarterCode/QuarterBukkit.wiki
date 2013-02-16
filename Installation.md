@@ -10,8 +10,8 @@ You should get the following files:
 | File              | Description                                                 |
 |-------------------|-------------------------------------------------------------|
 | Read Me.txt       | A ReadMe info file                                          |
+| Changelog.txt     | The complete QuarterBukkit changelog                        |
 | QuarterBukkit.jar | The main jar (put this into your classpath)                 |
-| /Changelog        | The complere QuarterBukkit changelog, seperated in files    |
 | /Integration      | You have to use this classes for the integration, see below |
 | /Source           | The Source-Code                                             |
 | /JavaDoc          | The API Documentation with JavaDoc (you'll need this!)      |
