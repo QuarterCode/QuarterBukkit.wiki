@@ -33,5 +33,6 @@ You can see three componets:
 * You implement a parseVersion()-method where your parse your plugin-title (the one you input as name when you upload a file to BukkitDev) to a version number which format equals the one of the `version:` in your plugin.yml. In this case, we only have to remove "QuarterBukkit " from the title. You should keep your versions simple!
 * You implement a doInstall()-method where you have to do some after-download work. You may can extract files from a zip or rename them. In this case, we will extract a file in the downloaded zip (extract(), a useful method) and delete the zip after that. If you upload only JARs on BukkitDev, you maybe don't have to extract something and can use an empty doInstall(), but you can do everything in this method.
 
-Then you can create a new object of your class and call tryUpdate (e.g. in onEnable()) to try an update. An InstallException is thrown to the ExceptionHandler on fail.
+Then you can create a new object of your class and call tryUpdate (e.g. in onEnable()) to try an update. An InstallException is thrown to the ExceptionHandler on fail. The method returns if the update was successful.
+
 There are many other useful methods, but this is the most important.
