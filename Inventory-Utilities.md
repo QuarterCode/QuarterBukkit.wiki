@@ -12,4 +12,4 @@ Contains at Least
 
 You can also check precisely if an inventory contains at least a given amount of item stacks:
 
-    public static boolean containsAtLeast(final Inventory inventory, final ItemStack itemStack, final int minimumAmount)
+    public static boolean containsAtLeast(Inventory inventory, ItemStack itemStack, int minimumAmount)
