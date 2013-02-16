@@ -30,17 +30,18 @@ Every exception extends from the class GameException. There are many possible ex
 
 There are all game exeptions (the `---` means it extends from the class above it):
 
-| Exception                          | Description                                                             |
-|------------------------------------|-------------------------------------------------------------------------|
-| NoPermissionException              | A CommandSender hasn't enough permissions to do something.              |
-| --- NoCommandPermissionException   | A CommandSender hasn't enough permissions to execute a command.         |
-| NoCommandFoundException            | A command wasn't found after a CommandSender typed it in.               |
-| --- NoDefaultCommandFoundException | The default command wasn't found after a CommandSender tried to use it. |
-| InstallException                   | Something goes wrong while using the Updater (contains getCause()).     |
-| NoConfigDatatpyeFoundException     | A datatype which is used in an HDL-decument wasn't found.               |
-| ConfigLoadException                | An error occurred while loading a config.                               |
-| ConfigSaveException                | An error occurred while saving a config.                                |
-| ConfigParseException               | A value from the config which should be parsed isn't valid.             |
+| Exception                          | Description                                                                  |
+|------------------------------------|------------------------------------------------------------------------------|
+| NoPermissionException              | A CommandSender hasn't enough permissions to do something.                   |
+| --- NoCommandPermissionException   | A CommandSender hasn't enough permissions to execute a command.              |
+| NoCommandFoundException            | A command wasn't found after a CommandSender typed it in.                    |
+| --- NoDefaultCommandFoundException | The default command wasn't found after a CommandSender tried to use it.      |
+| InstallException                   | Something goes wrong while using the Updater (contains getCause()).          |
+| NoConfigDatatpyeFoundException     | A datatype which is used in an HDL-decument wasn't found.                    |
+| ConfigLoadException                | An error occurred while loading a config.                                    |
+| ConfigSaveException                | An error occurred while saving a config.                                     |
+| ConfigParseException               | A value from the config which should be parsed isn't valid.                  |
+| ParseException                     | Something went wrong while installing a plugin via Updater (for Developers). |
 
 How to register it
 ==================
