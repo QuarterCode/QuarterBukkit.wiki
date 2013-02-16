@@ -24,4 +24,6 @@ Utilities
 * [Math Utilities](Math Utilities)
 * [Meta Utilities](Meta Utilities)
 * [Equipment Utilities](Equipment Utilities)
+* [Inventory Utilities](Inventory Utilities)
+* [ItemData](ItemData)
 * [Updater](Updater)
