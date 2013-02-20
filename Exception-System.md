@@ -7,12 +7,12 @@ The Handler
 The exceptions are handled by an ExceptionHandler. It's recommended to create a new class `extends ExceptionHandler` and put the system into it. Here's an example:
 
     public class TestExceptionHandler extends ExceptionHandler {
-    
+
         public TestExceptionHandler(Plugin plugin) {
         
             super(plugin);
         }
-    
+
         @Override
         public void handle(GameException exception) {
         
@@ -48,14 +48,14 @@ How to register it
 
 The registration or unregistration of the ExceptionHandler is simple:
 
-    QuarterBukkit.setExceptionHandler(ExceptionHandler exceptionHandler)
-    
-    QuarterBukkit.removeExceptionHandler(ExceptionHandler exceptionHandler)
+    ExceptionManager.setExceptionHandler(ExceptionHandler exceptionHandler)
+
+    ExceptionManager.removeExceptionHandler(ExceptionHandler exceptionHandler)
 
 Keep in mindn that you can only have one ExceptionHandler for every plugin. If you call setExceptionHandler(), you will override the old one.
 
 Of course you can create your own GameExceptions and call them with the follwing method:
 
-    QuarterBukkit.exception(GameException exception)
+    ExceptionManager.exception(GameException exception)
 
 You should use it to make your plugin source more readable.
