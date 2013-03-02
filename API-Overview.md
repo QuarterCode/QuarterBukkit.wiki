@@ -27,3 +27,4 @@ Utilities
 * [Inventory Utilities](Inventory Utilities)
 * [ItemData](ItemData)
 * [Updater](Updater)
+* [SelectInventory](SelectInventory)
