@@ -13,7 +13,7 @@ You can simply create an inner class which uses the abstract SelectInventory-cla
     new SelectInventory(plugin, player, "Title", 9) {
 
         @Override
-        protected void onClick(final String value, final ClickType clickType) {
+        protected void onClick(final Object value, final ClickType clickType) {
 
         }
     };
@@ -34,7 +34,7 @@ You can also use a subclass if you're code starts to get complicated:
         }
 
         @Override
-        protected void onClick(String value, ClickType clickType) {
+        protected void onClick(Object value, ClickType clickType) {
 
         }
 
@@ -48,29 +48,29 @@ Fill the Inventory
 
 You can add selection options with a bunch of useful methods:
 
-    public SelectInventory add(final String value, final Material material)
-    public SelectInventory add(final String value, final Material material, final int amount)
-    public SelectInventory add(final String value, final Material material, final short data)
-    public SelectInventory add(final String value, final Material material, final int amount, final short data)
-    public SelectInventory add(final String value, final ItemStack itemStack)
+    public SelectInventory add(final Object value, final Material material)
+    public SelectInventory add(final Object value, final Material material, final int amount)
+    public SelectInventory add(final Object value, final Material material, final short data)
+    public SelectInventory add(final Object value, final Material material, final int amount, final short data)
+    public SelectInventory add(final Object value, final ItemStack itemStack)
 
-    public SelectInventory add(final String value, final Material material, final String name, final String... descriptions)
-    public SelectInventory add(final String value, final Material material, final int amount, final String name, final String... descriptions)
-    public SelectInventory add(final String value, final Material material, final short data, final String name, final String... descriptions)
-    public SelectInventory add(final String value, final Material material, final int amount, final short data, final String name, final String... descriptions)
-    public SelectInventory add(final String value, final ItemStack itemStack, final String name, final String... descriptions)
+    public SelectInventory add(final Object value, final Material material, final String name, final String... descriptions)
+    public SelectInventory add(final Object value, final Material material, final int amount, final String name, final String... descriptions)
+    public SelectInventory add(final Object value, final Material material, final short data, final String name, final String... descriptions)
+    public SelectInventory add(final Object value, final Material material, final int amount, final short data, final String name, final String... descriptions)
+    public SelectInventory add(final Object value, final ItemStack itemStack, final String name, final String... descriptions)
 
-    public SelectInventory add(final String value, final Material material, final String name, final List<String> descriptions)
-    public SelectInventory add(final String value, final Material material, final int amount, final String name, final List<String> descriptions)
-    public SelectInventory add(final String value, final Material material, final short data, final String name, final List<String> descriptions)
-    public SelectInventory add(final String value, final Material material, final int amount, final short data, final String name, final List<String> descriptions)
+    public SelectInventory add(final Object value, final Material material, final String name, final List<String> descriptions)
+    public SelectInventory add(final Object value, final Material material, final int amount, final String name, final List<String> descriptions)
+    public SelectInventory add(final Object value, final Material material, final short data, final String name, final List<String> descriptions)
+    public SelectInventory add(final Object value, final Material material, final int amount, final short data, final String name, final List<String> descriptions)
 
 There are all methods 3 times with different naming parameters.
 * No name/descriptions
 * Name & Description-Vararg
 * Name & Description-List
 
-The parameter value is important for checking the selected item, so you should define it like an ID with additional information. The data represents the `damage`-value in the ItemStack-constructor.
+The parameter value is important for checking the selected item. The data represents the `damage`-value in the ItemStack-constructor.
 
 Open/Close the Inventory
 ========================
@@ -113,7 +113,7 @@ Here's a very basic example with no real function which basically adds 2 items w
     new SelectInventory(plugin, player, ChatColor.DARK_RED + "Example GUI", 9) {
 
         @Override
-        protected void onClick(final String value, final ClickType clickType) {
+        protected void onClick(final Object value, final ClickType clickType) {
 
             closeInventoryView();
             player.sendMessage(ChatColor.GOLD + "Your value: " + ChatColor.AQUA + value);
@@ -136,11 +136,11 @@ Here's another example usage of the class which creates an advanced GUI-Teleport
         final SelectInventory inventory = new SelectInventory(plugin, player, ChatColor.DARK_RED + "GUI Teleporter", slots) {
 
             @Override
-            protected void onClick(final String value, final ClickType clickType) {
+            protected void onClick(final Object value, final ClickType clickType) {
 
                 closeInventoryView();
 
-                final Player teleportPlayer = Bukkit.getPlayerExact(value);
+                final Player teleportPlayer = Bukkit.getPlayerExact(String.valueOf(value));
                 if (teleportPlayer.isOnline()) {
                     if (clickType.isLeft()) {
                         player.teleport(teleportPlayer);
