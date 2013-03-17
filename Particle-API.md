@@ -14,4 +14,18 @@ The ParticleSystem-class is the core of the API. There are many constructors for
 
 We're going into the arguments later on.
 
-There are also many methods for setting up
+There are also many methods for configuring your particle system:
+
+Particle Description
+--------------------
+
+    public List<ParticleDescription> getDescriptions()
+    public ParticleSystem setDescriptions(final ParticleDescription... descriptions)
+    public ParticleSystem setDescriptions(final List<ParticleDescription> descriptions)
+    public ParticleSystem addDescription(final ParticleDescription description)
+    public ParticleSystem removeDescription(final ParticleDescription description)
+
+You can mofify the particle description list with those methods.
+
+ParticleDescriptions describe your particles. You can set colors, fade colors, shapes etc. There are getters, setters, add- and remove-methods for all of those properties, so this part will only explain the different ones.
+
