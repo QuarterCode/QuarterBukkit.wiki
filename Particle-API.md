@@ -123,3 +123,22 @@ Particle Spawner
 
 The particle spawner is kind of the renderer for the particles. The default one is the `DefaultParticleSpawner` which implements the interface `ParticleSpawner`.
 You can create implementing classes and implement the spawn(Plugin, List<ParticleDescription>, Location)-method, but it's recommended to extend the default class so you don't have to write your own firework code.
+
+Run Methods
+-----------
+
+There are several self-explanatory methods for run or stop the configured particle animation:
+
+    public boolean isRunning()
+    public ParticleSystem start(Plugin plugin)
+    public ParticleSystem stop()
+
+The plugin is used for the schedule task and exceptions, so you can't use null.
+
+Event Customization Methods
+---------------------------
+
+There are some methods which you can override in subclasses for doing some own stuff at those events:
+
+    protected void execute(Plugin plugin, Location location)
+    protected void end(Plugin plugin, Location location)
