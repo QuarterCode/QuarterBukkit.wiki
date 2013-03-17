@@ -114,3 +114,11 @@ Animation
     public ParticleSystem setAnimation(final Vector animation)
 
 The animation is a simple vector which defines the movement direction of the source location. The default value is 0, 0, 0, so your animation wont move.
+
+Particle Spawner
+----------------
+
+    public ParticleSpawner getSpawner()
+    public ParticleSystem setSpawner(final ParticleSpawner spawner)
+
+The particle spawner is kind of the renderer for the particles. The default one is the `Default
