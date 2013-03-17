@@ -155,7 +155,7 @@ This will shoot particle-sources in every direction:
     for (double vx = -1; vx <= 1; vx += 0.5) {
         for (double vy = -1; vy <= 1; vy += 0.5) {
             for (double vz = -1; vz <= 1; vz += 0.5) {
-                new ParticleSystem(location, new ParticleDescription(ParticleShape.BALL_SMALL, Color.WHITE)).setRate(100).setRuns(10).setAnimation(new Vector(vx, vy, vz)).start(plugin);
+                new ParticleSystem(location, new ParticleDescription(ParticleShape.BALL_SMALL, Color.WHITE)).setRate(100).setRuns(10).setAnimation(new Vector(vx, vy, vz).multiply(10)).start(plugin);
             }
         }
     }
