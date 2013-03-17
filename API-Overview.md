@@ -17,6 +17,7 @@ Components
 * [Configuration API](Configuration API)
 * [Command System](Command System)
 * [Scheduler API](Scheduler API)
+* [Particle API](Particle API)
 
 Utilities
 =========
