@@ -12,16 +12,17 @@ The ScheduleTask is a simple abstract class implements Runnable. It's for runnin
         
             // Your code here
         }
-    }.run(0, 100);
+    }.run(true, 0, 100);
 
 What this does is simple: You define a new ScheduleTask for the plugin `plugin`.
 
 Then you can run your ScheduleTask. There are two methods:
 
-    public ScheduleTask run(long delay)
+    public ScheduleTask run(boolean sync, long delay)
     
-    public ScheduleTask run(long delay, long period)
+    public ScheduleTask run(boolean sync, long delay, long period)
 
+The sync-argument controls if the ScheduleTask should run in the Bukkit-Main-Thread (may interrupt the game) or in an other thread.
 The delay and the period must be milliseconds.
 
 You can also cancel a task with `cancel()` and check if a task is running with `boolean isRunning()`.
