@@ -142,3 +142,20 @@ There are some methods which you can override in subclasses for doing some own s
 
     protected void execute(Plugin plugin, Location location)
     protected void end(Plugin plugin, Location location)
+
+Example Usage
+=============
+
+This is a simple one-liner for one particle emitation:
+
+    new ParticleSystem(location, new ParticleDescription(ParticleShape.STAR, Color.FUCHSIA)).start(plugin);
+
+This will shoot particle-sources in every direction:
+
+    for (double vx = -1; vx <= 1; vx += 0.5) {
+        for (double vy = -1; vy <= 1; vy += 0.5) {
+            for (double vz = -1; vz <= 1; vz += 0.5) {
+                new ParticleSystem(location, new ParticleDescription(ParticleShape.BALL_SMALL, Color.WHITE)).setRate(100).setRuns(10).setAnimation(new Vector(vx, vy, vz)).start(plugin);
+            }
+        }
+    }
