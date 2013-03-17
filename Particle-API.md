@@ -121,4 +121,4 @@ Particle Spawner
     public ParticleSpawner getSpawner()
     public ParticleSystem setSpawner(final ParticleSpawner spawner)
 
-The particle spawner is kind of the renderer for the particles. The default one is the `Default
+The particle spawner is kind of the renderer for the particles. The default one is the `Default`
