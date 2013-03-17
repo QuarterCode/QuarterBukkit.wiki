@@ -27,5 +27,21 @@ Particle Description
 
 You can mofify the particle description list with those methods.
 
+There are also many constructors for the description as well:
+
+    public ParticleDescription()
+    public ParticleDescription(final ParticleShape shape)
+    public ParticleDescription(final Color... colors)
+    public ParticleDescription(final List<Color> colors)
+    public ParticleDescription(final ParticleShape shape, final Color... colors)
+    public ParticleDescription(final ParticleShape shape, final List<Color> colors)
+
 ParticleDescriptions describe your particles. You can set colors, fade colors, shapes etc. There are getters, setters, add- and remove-methods for all of those properties, so this part will only explain the different ones.
+
+### Shape
+
+    public ParticleShape getShape()
+    public ParticleDescription setShape(final ParticleShape shape)
+
+The shape defines the arrangement of the particles in the world. There are currently 5 possible shapes:
 
