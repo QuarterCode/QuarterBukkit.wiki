@@ -10,16 +10,25 @@ Inner Class
 
 You can simply create an inner class which uses the abstract SelectInventory-class as superclass:
 
-    new SelectInventory(plugin, player, "Title", 9) {
+    new SelectInventory(plugin, "Title") {
 
         @Override
-        protected void onClick(final Object value, final ClickType clickType) {
+        protected void onClick(Selection selection, final ClickType clickType, Player player) {
 
         }
     };
 
-This actually creates an empty inventory for the final player `player`, the final title `"Title"` and `9` slots. Of course you can define your own values, e.g. you can read the title from a language or message-config system. You can also colorize the title with ChatColors.
-Keep in mind the you can only define multiples of 9 as slots.
+This actually creates an empty inventory with the title `"Title"`. Of course you can define your own values, e.g. you can read the title from a language or message-config system. You can also colorize the title with ChatColors.
+
+There are more constrcutors for creating the object:
+
+    public SelectInventory(final Plugin plugin)
+
+    public SelectInventory(final Plugin plugin, final String title)
+
+    public SelectInventory(final Plugin plugin, final InventoryLayouter layouter)
+
+    public SelectInventory(final Plugin plugin, final String title, final InventoryLayouter layouter)
 
 Subclass
 --------
@@ -28,23 +37,20 @@ You can also use a subclass if you're code starts to get complicated:
 
     public class TestSelectInventory extends SelectInventory {
 
-        public Test(Plugin plugin, Player player) {
+        public Test(Plugin plugin) {
 
-            super(plugin, player, "Title", 9);
+            super(plugin, "Title");
         }
 
         @Override
-        protected void onClick(Object value, ClickType clickType) {
+        protected void onClick(Selection selection, final ClickType clickType, Player player) {
 
         }
 
     }
 
-This actually creates an empty inventory for the final player `player`, the final title `"Title"` and `9` slots. Of course you can define your own values, e.g. you can read the title from a language or message-config system. You can also colorize the title with ChatColors. You don't have to hardcode your values into the subclass, you can also define variables in the constructor.
-Keep in mind the you can only define multiples of 9 as slots.
-
-Fill the Inventory
-==================
+Add Selections
+==============
 
 You can add selection options with a bunch of useful methods:
 
@@ -75,16 +81,18 @@ The parameter value is important for checking the selected item. The data repres
 Open/Close the Inventory
 ========================
 
-You can open or close the visible inventory view with those simple methods:
+You can check if the inventory is open or open and close the inventory view for a player with those simple methods:
 
-    public SelectInventory openInventoryView()
+    public boolean isOpen(Player player)
 
-    public SelectInventory closeInventoryView()
+    public Inventory open(Player player)
+
+    public Inventory close(Player player)
 
 You can do this as many times you want. This will show up/hide the inventory.
 
-Do the stuff you want
-=====================
+Layout the Items
+================
 
 If a player click on a registered option (see above), the abstract metod `onClick()` get called. The methods holds two parameters:
 * The defined value (see above)
