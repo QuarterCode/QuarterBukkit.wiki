@@ -94,19 +94,19 @@ You can do this as many times you want. This will show up/hide the inventory.
 Layout the Items
 ================
 
-The items get layouted in the inventory by the default LineInventoryLayouter which sorts them horizontally in simple lines. Every layouter implements the interface InventoryLayouter and one method:
+The items get layouted in the inventory by the default `LineInventoryLayouter` which sorts them horizontally in simple lines. Every layouter implements the interface `InventoryLayouter` and one method:
 
     public InventoryLayout getLayout(SelectInventory selectInventory, List<Selection> selections)
 
-The layouter gets the select inventory and all possible selections as a shortcut. Every Selection-object has two methods for getting the stored data:
+The layouter gets the select inventory and all possible selections as a shortcut. Every `Selection`-object has two methods for getting the stored data:
 
     public Object getValue()
 
     public ItemStack getItemStack()
 
-The layouter should returns an InventoryLayout which describes the arrangement of the items in a table format for easy usage.
+The layouter should returns an `InventoryLayout` which describes the arrangement of the items in a table format for easy usage.
 
-You can create a new empty InventoryLayout with the default constructor and use it with some methods:
+You can create a new empty `InventoryLayout` with the default constructor and use it with some methods:
 
     public int getMaxColumns()
     public Selection get(int x, int y)
@@ -118,7 +118,7 @@ You can create a new empty InventoryLayout with the default constructor and use 
     public List<List<Selection>> getLayout()
     public void setLayout(List<List<Selection>> layout)
 
-Here's the example for the LineInventoryLayouter:
+Here's the example for the `LineInventoryLayouter`:
 
     public InventoryLayout getLayout(SelectInventory selectInventory, List<Selection> selections) {
 
@@ -139,12 +139,16 @@ Here's the example for the LineInventoryLayouter:
         return layout;
     }
 
+You can set a custom layouter in the contructor and with `setLayouter(Layouter layouter)`.
+
 Check User Selections
 =====================
 
 If a player click on a registered option (see above), the abstract metod `onClick()` get called. The methods holds two parameters:
 * The defined value (see above)
 * The click type (e.g. left- or right-click, shift-click etc.)
+
+    protected void onClick(Selection selection, ClickType clickType, Player player)
 
 There's an enum for the click type in the class. Currently, there're four values:
 * LEFT
@@ -164,37 +168,32 @@ Example Usage
 Basic Demonstration
 -------------------
 
-Here's a very basic example with no real function which basically adds 2 items with names to the inventory. If you click them, you will get a message with the name of the item (stored in the value).
+Here's a very basic example with no real function which basically adds 2 items with names to the inventory. If you click them, you will get a message with the name of the item (stored in the value) and the inventory will get closed.
 
-    new SelectInventory(plugin, player, ChatColor.DARK_RED + "Example GUI", 9) {
+    new SelectInventory(plugin, ChatColor.DARK_RED + "Example GUI") {
 
         @Override
-        protected void onClick(Object value, ClickType clickType) {
+        protected void onClick(Selection selection, ClickType clickType, Player player) {
 
-            closeInventoryView();
-            player.sendMessage(ChatColor.GOLD + "Your value: " + ChatColor.AQUA + value);
+            close(player);
+            player.sendMessage(ChatColor.GOLD + "Your value: " + ChatColor.AQUA + selection.getValue());
         }
-    }.add("Gold", Material.GOLD_INGOT, ChatColor.GOLD + "Click for Gold").add("Diamond", Material.DIAMOND, ChatColor.AQUA + "Click for Diamond").openInventoryView();
+    }.add("Gold", Material.GOLD_INGOT, ChatColor.GOLD + "Click for Gold").add("Diamond", Material.DIAMOND, ChatColor.AQUA + "Click for Diamond").openInventoryView(player);
 
 GUI Teleporter
 --------------
 
-Here's another example usage of the class which creates an advanced GUI-Teleporter with every player on the server. You can teleport yourself to a player (left click) or teleport a player to your one (right click). This dynamically adds more rows to the inventory if there isn't enough space.
+Here's another example usage of the class which creates an advanced GUI-Teleporter with every player on the server. You can teleport yourself to a player (left click) or teleport a player to you (right click).
 
-    int slots = Bukkit.getOnlinePlayers().length - 1;
-    if (slots <= 0) {
+    if (Bukkit.getOnlinePlayers().length == 0) {
         player.sendMessage(ChatColor.RED + "There is no other player online!");
     } else {
-        while (slots % 9 != 0) {
-            slots++;
-        }
-
-        SelectInventory inventory = new SelectInventory(plugin, player, ChatColor.DARK_RED + "GUI Teleporter", slots) {
+        SelectInventory inventory = new SelectInventory(plugin, ChatColor.DARK_RED + "GUI Teleporter") {
 
             @Override
-            protected void onClick(Object value, ClickType clickType) {
+            protected void onClick(Selection selection, ClickType clickType, Player player) {
 
-                closeInventoryView();
+                close(player);
 
                 Player teleportPlayer = Bukkit.getPlayerExact(String.valueOf(value));
                 if (teleportPlayer.isOnline()) {
@@ -206,22 +205,15 @@ Here's another example usage of the class which creates an advanced GUI-Teleport
                         player.sendMessage(ChatColor.GRAY + "You teleported " + teleportPlayer.getDisplayName() + ChatColor.GRAY + " to you!");
                     }
                 } else {
-                    player.closeInventory();
                     player.sendMessage(ChatColor.RED + "The player " + teleportPlayer.getDisplayName() + ChatColor.RED + " isn't online anymore!");
                 }
             }
         };
 
-        for (Player player2 : Bukkit.getOnlinePlayers()) {
-            if (!player.equals(player2)) {
-                ItemStack itemStack = new ItemStack(Material.SKULL_ITEM, 1, (byte) 3);
-                ItemMeta itemMeta = itemStack.getItemMeta();
-                itemMeta.setDisplayName(ChatColor.GOLD + player2.getDisplayName());
-                itemStack.setItemMeta(itemMeta);
-
-                inventory.add(player2.getName(), itemStack);
+        for (Player teleportPlayer : Bukkit.getOnlinePlayers()) {
+            if (!player.equals(teleportPlayer)) {
+                inventory.add(teleportPlayer.getName(), Material.SKULL_ITEM, ChatColor.GOLD + teleportPlayer.getDisplayName());
             }
         }
-
-        inventory.openInventoryView();
+        inventory.open(player);
     }
