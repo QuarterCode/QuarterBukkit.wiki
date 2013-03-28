@@ -18,6 +18,7 @@ Components
 * [Command System](Command System)
 * [Scheduler API](Scheduler API)
 * [Particle API](Particle API)
+* [SelectInventory](SelectInventory)
 
 Utilities
 =========
@@ -28,4 +29,3 @@ Utilities
 * [Inventory Utilities](Inventory Utilities)
 * [ItemData](ItemData)
 * [Updater](Updater)
-* [SelectInventory](SelectInventory)
