@@ -13,7 +13,7 @@ You can simply create an inner class which uses the abstract SelectInventory-cla
     new SelectInventory(plugin, "Title") {
 
         @Override
-        protected void onClick(Selection selection, final ClickType clickType, Player player) {
+        protected void onClick(Selection selection, ClickType clickType, Player player) {
 
         }
     };
@@ -22,13 +22,13 @@ This actually creates an empty inventory with the title `"Title"`. Of course you
 
 There are more constrcutors for creating the object:
 
-    public SelectInventory(final Plugin plugin)
+    public SelectInventory(Plugin plugin)
 
-    public SelectInventory(final Plugin plugin, final String title)
+    public SelectInventory(Plugin plugin, String title)
 
-    public SelectInventory(final Plugin plugin, final InventoryLayouter layouter)
+    public SelectInventory(Plugin plugin, InventoryLayouter layouter)
 
-    public SelectInventory(final Plugin plugin, final String title, final InventoryLayouter layouter)
+    public SelectInventory(Plugin plugin, String title, InventoryLayouter layouter)
 
 Subclass
 --------
@@ -43,7 +43,7 @@ You can also use a subclass if you're code starts to get complicated:
         }
 
         @Override
-        protected void onClick(Selection selection, final ClickType clickType, Player player) {
+        protected void onClick(Selection selection, ClickType clickType, Player player) {
 
         }
 
@@ -54,22 +54,22 @@ Add Selections
 
 You can add selection options with a bunch of useful methods:
 
-    public SelectInventory add(final Object value, final Material material)
-    public SelectInventory add(final Object value, final Material material, final int amount)
-    public SelectInventory add(final Object value, final Material material, final short data)
-    public SelectInventory add(final Object value, final Material material, final int amount, final short data)
-    public SelectInventory add(final Object value, final ItemStack itemStack)
+    public SelectInventory add(Object value, Material material)
+    public SelectInventory add(Object value, Material material, int amount)
+    public SelectInventory add(Object value, Material material, short data)
+    public SelectInventory add(Object value, Material material, int amount, short data)
+    public SelectInventory add(Object value, ItemStack itemStack)
 
-    public SelectInventory add(final Object value, final Material material, final String name, final String... descriptions)
-    public SelectInventory add(final Object value, final Material material, final int amount, final String name, final String... descriptions)
-    public SelectInventory add(final Object value, final Material material, final short data, final String name, final String... descriptions)
-    public SelectInventory add(final Object value, final Material material, final int amount, final short data, final String name, final String... descriptions)
-    public SelectInventory add(final Object value, final ItemStack itemStack, final String name, final String... descriptions)
+    public SelectInventory add(Object value, Material material, String name, String... descriptions)
+    public SelectInventory add(Object value, Material material, int amount, String name, String... descriptions)
+    public SelectInventory add(Object value, Material material, short data, String name, String... descriptions)
+    public SelectInventory add(Object value, Material material, int amount, short data, String name, String... descriptions)
+    public SelectInventory add(Object value, ItemStack itemStack, String name, String... descriptions)
 
-    public SelectInventory add(final Object value, final Material material, final String name, final List<String> descriptions)
-    public SelectInventory add(final Object value, final Material material, final int amount, final String name, final List<String> descriptions)
-    public SelectInventory add(final Object value, final Material material, final short data, final String name, final List<String> descriptions)
-    public SelectInventory add(final Object value, final Material material, final int amount, final short data, final String name, final List<String> descriptions)
+    public SelectInventory add(Object value, Material material, String name, List<String> descriptions)
+    public SelectInventory add(Object value, Material material, int amount, String name, List<String> descriptions)
+    public SelectInventory add(Object value, Material material, short data, String name, List<String> descriptions)
+    public SelectInventory add(Object value, Material material, int amount, short data, String name, List<String> descriptions)
 
 There are all methods 3 times with different naming parameters.
 * No name/descriptions
@@ -93,6 +93,54 @@ You can do this as many times you want. This will show up/hide the inventory.
 
 Layout the Items
 ================
+
+The items get layouted in the inventory by the default LineInventoryLayouter which sorts them horizontally in simple lines. Every layouter implements the interface InventoryLayouter and one method:
+
+    public InventoryLayout getLayout(SelectInventory selectInventory, List<Selection> selections)
+
+The layouter gets the select inventory and all possible selections as a shortcut. Every Selection-object has two methods for getting the stored data:
+
+    public Object getValue()
+
+    public ItemStack getItemStack()
+
+The layouter should returns an InventoryLayout which describes the arrangement of the items in a table format for easy usage.
+
+You can create a new empty InventoryLayout with the default constructor and use it with some methods:
+
+    public int getMaxColumns()
+    public Selection get(int x, int y)
+    public boolean set(int x, int y, Selection selection)
+    public List<Selection> getColumn(int x)
+    public boolean setColumn(int x, List<Selection> column)
+    public List<Selection> getRow(int y)
+    public boolean setRow(int y, List<Selection> row)
+    public List<List<Selection>> getLayout()
+    public void setLayout(List<List<Selection>> layout)
+
+Here's the example for the LineInventoryLayouter:
+
+    public InventoryLayout getLayout(SelectInventory selectInventory, List<Selection> selections) {
+
+        InventoryLayout layout = new InventoryLayout();
+
+        int x = 0;
+        int y = 0;
+        for (Selection selection : selections) {
+            layout.set(x, y, selection);
+
+            y++;
+            if (y >= 9) {
+                y = 0;
+                x++;
+            }
+        }
+
+        return layout;
+    }
+
+Check User Selections
+=====================
 
 If a player click on a registered option (see above), the abstract metod `onClick()` get called. The methods holds two parameters:
 * The defined value (see above)
@@ -121,7 +169,7 @@ Here's a very basic example with no real function which basically adds 2 items w
     new SelectInventory(plugin, player, ChatColor.DARK_RED + "Example GUI", 9) {
 
         @Override
-        protected void onClick(final Object value, final ClickType clickType) {
+        protected void onClick(Object value, ClickType clickType) {
 
             closeInventoryView();
             player.sendMessage(ChatColor.GOLD + "Your value: " + ChatColor.AQUA + value);
@@ -141,14 +189,14 @@ Here's another example usage of the class which creates an advanced GUI-Teleport
             slots++;
         }
 
-        final SelectInventory inventory = new SelectInventory(plugin, player, ChatColor.DARK_RED + "GUI Teleporter", slots) {
+        SelectInventory inventory = new SelectInventory(plugin, player, ChatColor.DARK_RED + "GUI Teleporter", slots) {
 
             @Override
-            protected void onClick(final Object value, final ClickType clickType) {
+            protected void onClick(Object value, ClickType clickType) {
 
                 closeInventoryView();
 
-                final Player teleportPlayer = Bukkit.getPlayerExact(String.valueOf(value));
+                Player teleportPlayer = Bukkit.getPlayerExact(String.valueOf(value));
                 if (teleportPlayer.isOnline()) {
                     if (clickType.isLeft()) {
                         player.teleport(teleportPlayer);
@@ -164,10 +212,10 @@ Here's another example usage of the class which creates an advanced GUI-Teleport
             }
         };
 
-        for (final Player player2 : Bukkit.getOnlinePlayers()) {
+        for (Player player2 : Bukkit.getOnlinePlayers()) {
             if (!player.equals(player2)) {
-                final ItemStack itemStack = new ItemStack(Material.SKULL_ITEM, 1, (byte) 3);
-                final ItemMeta itemMeta = itemStack.getItemMeta();
+                ItemStack itemStack = new ItemStack(Material.SKULL_ITEM, 1, (byte) 3);
+                ItemMeta itemMeta = itemStack.getItemMeta();
                 itemMeta.setDisplayName(ChatColor.GOLD + player2.getDisplayName());
                 itemStack.setItemMeta(itemMeta);
 
