@@ -49,8 +49,8 @@ You can also use a subclass if you're code starts to get complicated:
 
     }
 
-Add Selections
-==============
+Add/Remove Selections
+=====================
 
 You can add selection options with a bunch of useful methods:
 
@@ -78,16 +78,30 @@ There are all methods 3 times with different naming parameters.
 
 The parameter value is important for checking the selected item. The data represents the `damage`-value in the ItemStack-constructor.
 
+You can also remove existing selections or clear all ones:
+
+    public SelectInventory remove(Object value)
+
+    public SelectInventory clear()
+
+You can request all added selections using a typical getter:
+
+    public List<Selection> getSelections()
+
+Adding or removing selections will repaint the inventory, but don't resize it (it's currently not possible).
+
 Open/Close the Inventory
 ========================
 
-You can check if the inventory is open or open and close the inventory view for a player with those simple methods:
+You can check if the inventory is open or open and close the inventory view for a player or all players (only close) with those simple methods:
 
     public boolean isOpen(Player player)
 
-    public Inventory open(Player player)
+    public void open(Player player)
 
-    public Inventory close(Player player)
+    public void close(Player player)
+
+    public void closeAll()
 
 You can do this as many times you want. This will show up/hide the inventory.
 
