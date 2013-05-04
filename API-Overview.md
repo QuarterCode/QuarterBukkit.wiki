@@ -28,4 +28,5 @@ Utilities
 * [Equipment Utilities](Equipment Utilities)
 * [Inventory Utilities](Inventory Utilities)
 * [ItemData](ItemData)
+* [Cuboid](Cuboid)
 * [Updater](Updater)
