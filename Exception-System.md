@@ -1,5 +1,5 @@
 This page should show you the integrated exception-system in QuarterBukkit.
-It's for catching exceptions like a command sender hasn't enough permissions to execute a command. The system sent an event to the handler which can maybe print an error message.
+It's for catching exceptions like a command sender hasn't enough permissions to execute a command. The system sends an event to the handler which can e.g. print an error message.
 
 The Handler
 ===========
