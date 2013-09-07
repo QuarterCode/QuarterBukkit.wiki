@@ -4,7 +4,7 @@ You have to create a class which extends Updater.
 The Updater
 ===========
 
-You simply can create a class whioch extends Updater. Here's an example for QuarterBukkit:
+You simply can create a class which extends Updater. Here's an example for QuarterBukkit:
 
     public class QuarterBukkitUpdater extends Updater {
     
