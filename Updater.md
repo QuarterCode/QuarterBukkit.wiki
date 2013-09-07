@@ -28,7 +28,7 @@ You simply can create a class which extends Updater. Here's an example for Quart
     
     }
 
-You can see three componets:
+You can see three components:
 * In the super constructor, you define your plugin, the plugin for updating and the slug (say we have the url http://dev.bukkit.org/server-mods/quarterbukkit for the plugin for updating, "quarterbukkit" is the slug). You can update foreign plugins by using your plugin as first and the foreign plugin as second argument. If you want to install a plugin which isn't, simply use null for the update plugin (second argument).
 * You implement a parseVersion()-method where your parse your plugin-title (the one you input as name when you upload a file to BukkitDev) to a version number which format equals the one of the `version:` in your plugin.yml. In this case, we only have to remove "QuarterBukkit " from the title. You should keep your versions simple!
 * You implement a doInstall()-method where you have to do some after-download work. You may can extract files from a zip or rename them. In this case, we will extract a file in the downloaded zip (extract(), a useful method) and delete the zip after that. If you upload only JARs on BukkitDev, you maybe don't have to extract something and can use an empty doInstall(), but you can do everything in this method.
