@@ -32,7 +32,7 @@ If you build with Maven, you have to add some dependecies related to QuarterBukk
             <version>VERSION</version>
         </dependency>
 
-* Add the scope `provided` to all of your other dependencies which shouldn't be included in the final jar (e.g. bukkit org craftbukkit):
+* Add the scope `provided` to all of your other dependencies which shouldn't be included in the final jar (e.g. bukkit or craftbukkit):
 
         <dependency>
             <groupId>org.bukkit</groupId>
