@@ -152,11 +152,11 @@ Your build.xml script should look like this:
 
     <?xml version="1.0" encoding="UTF-8"?>
     <project name="Build Plugin Jar" default="main" basedir=".">
-        <!-- Set this to the path to your class folder -->
+        <!-- Set this to the path of your class folder -->
         <property name="bin" value="bin/" />
-        <!-- Set this to the path to your final plugin jar file -->
+        <!-- Set this to the path of your final plugin jar file -->
         <property name="dest" value="Plugin.jar" />
-        <!-- Set this to the path to your QuarterBukkit-Integration.jar library -->
+        <!-- Set this to the path of your QuarterBukkit-Integration.jar library -->
         <property name="integrationlib" value="QuarterBukkit-Integration.jar" />
 
         <target name="main">
