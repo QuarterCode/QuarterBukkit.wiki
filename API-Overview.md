@@ -3,7 +3,7 @@ This page should give an overview of the API and show important things which you
 What you can use
 ================
 
-Only use classes which are in the package or a subpackage of:
+You should only use classes which are in the package or a subpackage of:
 
     com.quartercode.quarterbukkit.api
 
@@ -30,3 +30,4 @@ Utilities
 * [ItemData](ItemData)
 * [Cuboid](Cuboid)
 * [Updater](Updater)
+* [Custom Events](Custom Events)
