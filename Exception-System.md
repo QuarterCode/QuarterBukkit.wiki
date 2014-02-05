@@ -35,8 +35,7 @@ Those are all game exeptions (the `---` means it extends from the class above it
 | NoCommandFoundException            | A command wasn't found after a CommandSender typed it in.                    |
 | --- NoDefaultCommandFoundException | The default command wasn't found after a CommandSender tried to use it.      |
 | InstallException                   | Something goes wrong while using the Updater (contains getCause()).          |
-| NoConfigDatatpyeFoundException     | A datatype which is used in an HDL-decument wasn't found.                    |
+| NoConfigDatatpyeFoundException     | A datatype which is used in an HDL document wasn't found.                    |
 | ConfigLoadException                | An error occurred while loading a config.                                    |
 | ConfigSaveException                | An error occurred while saving a config.                                     |
 | ConfigParseException               | A value from the config which should be parsed isn't valid.                  |
-| ParseException                     | Something went wrong while installing a plugin via Updater (for Developers). |
