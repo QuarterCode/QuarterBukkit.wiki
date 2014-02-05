@@ -12,6 +12,7 @@ Otherwise you will produce errors.
 Components
 ==========
 
+* [ServerMods Query API](ServerMods Query API)
 * [Exception System](Exception System)
 * [Thread Fixes](Thread Fixes)
 * [Configuration API](Configuration API)
@@ -19,6 +20,7 @@ Components
 * [Scheduler API](Scheduler API)
 * [Particle API](Particle API)
 * [SelectInventory](SelectInventory)
+* [Custom Events](Custom Events)
 
 Utilities
 =========
@@ -29,5 +31,4 @@ Utilities
 * [Inventory Utilities](Inventory Utilities)
 * [ItemData](ItemData)
 * [Cuboid](Cuboid)
-* [Updater](Updater)
-* [Custom Events](Custom Events)
+* [Updater](Updater) (deprecated)
