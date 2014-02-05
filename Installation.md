@@ -1,12 +1,13 @@
 This page will show you how to download and setup QuarterBukkit in your plugin.
 
 Setup
------
+=====
 
 First, you have to add several QuarterBukkit jars to the classpath of your project.
 You can do that in two different ways:
 
-### Maven
+Maven
+-----
 
 If you build with Maven, you have to add some dependecies related to QuarterBukkit to your project object model.
 
@@ -143,7 +144,8 @@ In the end, your final pom.xml should look like this:
 
 Keep in mind that you have to change the versions in your pom.xml if you want to use a new updated version of QuarterBukkit.
 
-### Ant
+Ant
+---
 
 If you build with Ant, you can download the precompiled package for the current version from http://dev.bukkit.org/bukkit-plugins/QuarterBukkit/files/.
 After that, you can add QuarterBukkit-Plugin.jar and QuarterBukkit-Integration.jar to your classpath.
@@ -170,7 +172,7 @@ Your build.xml script should look like this:
 Of course, you have to modify the property values to suit your directory structure.
 
 Integration Code
-----------------
+================
 
 Simply import `com.quartercode.quarterbukkit.QuarterBukkitIntegration` and call `QuarterBukkitIntegration.integrate(Plugin)` with your plugin object (probably just `this`) in your `onEnable()`-method.
 The method returns `true` if the integration was sucessful. If not, you should disable your plugin, because it probably wouldn't function without QuarterBukkit. Of course, you could develop plugins which don't completely depend on QuarterBukkit, but the doesn't seem to make any sense ...
@@ -197,7 +199,7 @@ And you're done! Now you can use all the amazing QuarterBukkit-features!
 See the JavaDoc and [API-Page](API Overview) for more information on those features.
 
 Important Notes
----------------
+===============
 
 If you want to use QuarterBukkit in your plugin, remember one thing:
 Don't import/use any QuarterBukkit class or method anywhere in your main class (the one which extends `JavaPlugin`).
