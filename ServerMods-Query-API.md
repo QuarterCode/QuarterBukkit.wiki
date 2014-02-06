@@ -151,3 +151,59 @@ Using the `ServerModsAPIQuery` is fairly straightforward. You just create a quer
             System.out.println(((JSONObject) entry).get("name"));
         }
     }
+
+Examples
+========
+
+Updater
+-------
+
+You can implement a very flexible updater using the SeverMods Query API. It is so flexible because you don't need to extend any superclass or something like that, you just call some methods which do some magical things in the background :). In my opinion, it's the best updater you can get because you have full control over what happens while using an elegant and simple api.
+
+Here's a simple updater which just downloads a jar file and reloads the plugin. Note that we use the FileUtils class which contains utility methods for download, copy, delete and unzip:
+
+    public boolean checkAndUpdate() {
+
+        try {
+            // Get latest version
+            List<ProjectFile> avaiableFiles = new FilesQuery(PROJECT_ID, new VersionParser() { ... }).execute();
+            if (avaiableFiles.size() == 0) {
+                // No file avaiable
+                return false;
+            }
+
+            ProjectFile latestFile = avaiableFiles.get(avaiableFiles.size() - 1);
+            if (latestFile.getVersion().equals(plugin.getDescription().getVersion())) {
+                // No update required (latest version already installed)
+                return false;
+            }
+
+            // Set download variables
+            File pluginJar = new File(plugin.getDataFolder().getParentFile(), File.separator + plugin.getName() + ".jar");
+
+            // Disable plugin
+            Bukkit.getPluginManager().disablePlugin(plugin);
+
+            // Download jar
+            FileUtils.download(latestFile.getLocation().toURL(), pluginJar);
+
+            // Load plugin from file
+            try {
+                Bukkit.getPluginManager().enablePlugin(Bukkit.getPluginManager().loadPlugin(pluginJar));
+            }
+            catch (Exception e) {
+                ExceptionHandler.exception(new InstallException(plugin, e, "Error while reloading the plugin with the new jar"));
+                return false;
+            }
+
+            return true;
+        }
+        catch (QueryException e) {
+            ExceptionHandler.exception(new InstallException(plugin, e, "Error while querying the server mods api: " + e.getType()));
+        }
+        catch (IOException e) {
+            ExceptionHandler.exception(new InstallException(plugin, e, "Error while doing some file operations"));
+        }
+
+        return false;
+    }
