@@ -81,3 +81,56 @@ Or the longer version:
     VersionParser versionParser = new VersionParser() { ... };
     FilesQuery query = new FilesQuery(47006, versionParser);
     List<ProjectFile> files = query.execute();
+
+JSON Query
+==========
+
+The object queries internally use something called the `ServerModsAPIQuery`. That is a query object that doesn't take any clear parameters and doesn't return a nice data object. Instead, it takes a query string and returns a JSON array.
+
+The `ServerModsAPIQuery` is just there for providing an implementation the object queries can use. If it's possible, you should really try to use the object queries. However, one use case for the query would be a newly added api endpoint. It takes a while until a new object query is added, and you could use the "raw" `ServerModsAPIQuery` until then.
+
+Query String
+------------
+
+The first thing is the query string. That's just the string you would append to `https://api.curseforge.com/servermods/` in order to send a GET request to the service. For example, if you would want to search for projects without using the SearchQuery (don't know why you would do that), you would call the url:
+
+    https://api.curseforge.com/servermods/projects?search=<search>
+
+In that case, the query string would be:
+
+    projects?search=<search>
+
+JSON Array Response
+-------------------
+
+For the query `projects?search=minecartrevolution`, the service would respond with something like:
+
+    [
+       {
+          "id":50146,
+          "name":"MinecartRevolutionTags",
+          "slug":"minecartrevolutiontags",
+          "stage":"alpha"
+       },
+       {
+          "id":36965,
+          "name":"MinecartRevolution",
+          "slug":"minecartrevolution",
+          "stage":"release"
+       }
+    ]
+
+That's actually a JSON array. The square brackets define the start and the end of the array, the `,` in the middle starts a new entry, and the curly brackets define an object. As you can see, every "project" object contains an id, a name a slug and a (project) stage. For example, the search query just takes these objects, creates `Project` objects out of them and returns all of these newly created objects in a list.
+
+Using the ServerModsAPIQuery
+----------------------------
+
+Using the `ServerModsAPIQuery` is fairly straightforward. You just create a query object and invoke the `execute()` method in order to get a `JSONArray`. You could then iterate over that array and print out every entry, for example:
+
+    JSONArray result = new ServerModsAPIQuery("projects?search=minecartrevolution").execute();
+
+    for (Object entry : result) {
+        if (entry instanceof JSONObject) { 
+            System.out.println(((JSONObject) entry).get("name"));
+        }
+    }
