@@ -82,6 +82,23 @@ Or the longer version:
     FilesQuery query = new FilesQuery(47006, versionParser);
     List<ProjectFile> files = query.execute();
 
+QueryException
+==============
+
+Every one of these queries (also the `ServerModsAPIQuery` which is described below) can throw a `QueryException`. That exception contains the queried url (e.g. `https://api.curseforge.com/servermods/projects?search=quarterbukkit`), the `ServerModsAPIQuery` which was used to get the data (actually, the `ServerModsAPIQuery` is the only one which throws the exception, but that's another topic) and the type of error which occurred. In some cases, the exception also contains a catched exception which was thrown during the querying process.
+
+There are different types of query exceptions. As mentioned above, the type is set by an enumeration object.
+
+| Type                         | Description                                                                                    | Exception             |
+|------------------------------|------------------------------------------------------------------------------------------------|-----------------------|
+| MALFORMED_URL                | The request url isn't in the correct format.                                                   | MalformedURLException |
+| CANNOT_OPEN_CONNECTION       | Can't open a connection to the request url.                                                    | IOException           |
+| CANNOT_READ_RESPONSE         | Can't read the response the server mods api may return.                                        | IOException           |
+| INVALID_API_KEY              | The api key provided in QuarterBukkit's configuration was rejected by the server mods api.     | IOException           |
+| CANNOT_CLOSE_RESPONSE_STREAM | Can't close the input stream which was opened in order to read the server mods api's response. | IOException           |
+| INVALID_RESPONSE             | The response of the server mods api isn't a valid JSON array.                                  | -                     |
+
+
 JSON Query
 ==========
 
