@@ -31,3 +31,53 @@ That's it! `projects` now contains all projects whose slug contains `quarterbukk
 Using the search query is equivalent to using the following server mods api call:
 
     https://api.curseforge.com/servermods/projects?search=<slug>
+
+FilesQuery
+----------
+
+The files query can be used to list all files of a BukkitDev project which are currently avaiable and not deleted. In order to create a files query, you need to provide the id of the project whose files you want to retrieve.
+
+A basic example of listing all files of a project whose project id is `47006` (QuarterBukkit):
+
+    List<ProjectFile> files = new FilesQuery(47006).execute();
+
+Or the longer version:
+
+    FilesQuery query = new FilesQuery(47006);
+    List<ProjectFile> files = query.execute();
+
+The resulting `ProjectFile` objects have the following properties:
+
+    public int getName()
+    public ReleaseType getReleaseType()
+    public URL getLocation()
+    public String getFileName()
+
+    public String getVersion()
+
+Using the search query is equivalent to using the following server mods api call:
+
+    https://api.curseforge.com/servermods/files?projectids=<projectId>
+
+### Parsing the Version
+
+As you may have noticed, we emphasized the `version` property somehow. The reason is that the files query doesn't automatically retrieve the version because it simply isn't possible. There is no version field or something like that when uploading a file to BukkitDev. That means that the version field is `null` if you don't parse the version yourself.
+
+You can do that by writing a simple `VersionParser` which takes an uncompleted `ProjectFile` objects without the version property and returns the version that file would have. You can then pass the version parser to the files query which uses its information in order to set the version field.
+
+Here's an example of a simple version parser which uses the file title for parsing the version. As you probably now, the files of QuarterBukkit have a title like `QuarterBukkit <version>` (e.g. `QuarterBukkit 1.1.2`). The parser takes that title and just removes the `QuarterBukkit` in front of it (notice the space after `QuarterBukkit`):
+
+    List<ProjectFile> files = new FilesQuery(47006, new VersionParser() {
+
+        @Override
+        public String parseVersion(ProjectFile file) {
+
+            return file.getName().replace("QuarterBukkit ", "");
+        }
+    }).execute();
+
+Or the longer version:
+
+    VersionParser versionParser = new VersionParser() { ... };
+    FilesQuery query = new FilesQuery(47006, versionParser);
+    List<ProjectFile> files = query.execute();
